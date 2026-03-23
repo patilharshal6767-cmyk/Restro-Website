@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harshal's Restaurant - All Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .menu-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 140px 20px 100px;
+    }
+    .menu-header {
+      margin-bottom: 80px;
+    }
+    .menu-category {
+      margin-bottom: 70px;
+    }
+    .menu-category-title {
+      font-size: var(--fontSize-title-1);
+      color: var(--gold-crayola);
+      border-bottom: 1px solid var(--white-alpha-20);
+      padding-bottom: 15px;
+      margin-bottom: 40px;
+      text-align: center;
+      position: relative;
+    }
+    .menu-category-title::after {
+      content: url('images/separator.svg');
+      display: block;
+      width: 100px;
+      margin-inline: auto;
+      margin-block-start: 15px;
+      margin-bottom: -10px;
+    }
+    .menu-items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    @media (min-width: 768px) {
+      .menu-items-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 50px 40px;
+      }
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px dashed var(--white-alpha-20);
+      padding-bottom: 15px;
+      transition: var(--transition-1);
+    }
+    .menu-item:hover {
+      border-color: var(--gold-crayola);
+    }
+    .menu-item-info {
+      padding-right: 20px;
+    }
+    .menu-item-title {
+      font-family: var(--fontFamily-forum);
+      font-size: var(--fontSize-title-3);
+      color: var(--white);
+      margin-bottom: 8px;
+      transition: var(--transition-1);
+    }
+    .menu-item:hover .menu-item-title {
+      color: var(--gold-crayola);
+    }
+    .menu-item-desc {
+      font-family: var(--fontFamily-dm_sans);
+      font-size: var(--fontSize-body-3);
+      color: var(--quick-silver);
+      line-height: var(--lineHeight-4);
+    }
+    .menu-item-price {
+      font-family: var(--fontFamily-forum);
+      font-size: var(--fontSize-title-2);
+      color: var(--gold-crayola);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="bg-black-10">
+
+  <header class="header active" style="position: fixed; width: 100%; top: 0; z-index: 100; padding-block: 20px; background-color: var(--eerie-black-4); border-bottom: 1px solid var(--black-alpha-15);">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+      <a href="index.html" class="logo" style="margin: 0;">
+        <img src="images/logo1.png" width="160" height="50" alt="Harshal's - Home">
+      </a>
+      <a class='btn btn-secondary' href="index.html">
+        <span class="text text-1">Back to Home</span>
+        <span class="text text-2" aria-hidden="true">Back to Home</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="menu-container">
+    <div class="text-center menu-header">
+      <p class="section-subtitle label-2">Discover Our</p>
+      <h1 class="headline-1 section-title">Full Menu</h1>
+    </div>
+
+    <!-- Breakfast -->
+    <div class="menu-category">
+      <h2 class="menu-category-title headline-2">Breakfast</h2>
+      <div class="menu-items-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Aloo Paratha</h3>
+            <p class="menu-item-desc">Stuffed whole wheat flatbread with spiced potatoes</p>
+          </div>
+          <span class="menu-item-price">₹80</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Poha</h3>
+            <p class="menu-item-desc">Lightly spiced flattened rice with peanuts and mustard seeds</p>
+          </div>
+          <span class="menu-item-price">₹60</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Idli Sambhar</h3>
+            <p class="menu-item-desc">Steamed rice cakes served with spicy lentil soup</p>
+          </div>
+          <span class="menu-item-price">₹70</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Upma</h3>
+            <p class="menu-item-desc">Savory semolina porridge with mustard seeds and curry leaves</p>
+          </div>
+          <span class="menu-item-price">₹65</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Paneer Bhurji</h3>
+            <p class="menu-item-desc">Scrambled cottage cheese with tomatoes and spices</p>
+          </div>
+          <span class="menu-item-price">₹90</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appetizers -->
+    <div class="menu-category">
+      <h2 class="menu-category-title headline-2">Appetizers</h2>
+      <div class="menu-items-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Chole Kulche</h3>
+            <p class="menu-item-desc">Spiced chickpeas with fluffy fried bread</p>
+          </div>
+          <span class="menu-item-price">₹120</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Veg Manchurian Gravy</h3>
+            <p class="menu-item-desc">Vegetable dumplings in tangy Indo-Chinese sauce</p>
+          </div>
+          <span class="menu-item-price">₹150</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Veg Tacos</h3>
+            <p class="menu-item-desc">Indian-style seasoned veggies in crispy taco shells</p>
+          </div>
+          <span class="menu-item-price">₹140</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Paneer Tikka</h3>
+            <p class="menu-item-desc">Grilled spiced cottage cheese cubes</p>
+          </div>
+          <span class="menu-item-price">₹160</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Hara Bhara Kebab</h3>
+            <p class="menu-item-desc">Spinach & peas patties with Indian spices</p>
+          </div>
+          <span class="menu-item-price">₹130</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drinks -->
+    <div class="menu-category">
+      <h2 class="menu-category-title headline-2">Drinks</h2>
+      <div class="menu-items-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Masala Chai</h3>
+            <p class="menu-item-desc">Traditional Indian spiced tea</p>
+          </div>
+          <span class="menu-item-price">₹40</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Lassi</h3>
+            <p class="menu-item-desc">Sweet yogurt-based drink, plain or salted</p>
+          </div>
+          <span class="menu-item-price">₹50</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Nimbu Pani</h3>
+            <p class="menu-item-desc">Freshly squeezed Indian-style lemonade</p>
+          </div>
+          <span class="menu-item-price">₹40</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Thandai</h3>
+            <p class="menu-item-desc">Refreshing milk drink with nuts and spices</p>
+          </div>
+          <span class="menu-item-price">₹60</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Coconut Water</h3>
+            <p class="menu-item-desc">Natural fresh coconut water</p>
+          </div>
+          <span class="menu-item-price">₹70</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Special Dishes -->
+    <div class="menu-category">
+      <h2 class="menu-category-title headline-2">Special Dishes</h2>
+      <div class="menu-items-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Paneer Handi</h3>
+            <p class="menu-item-desc">Cottage cheese cooked in rich tomato and cashew gravy</p>
+          </div>
+          <span class="menu-item-price">₹220</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Special Dal Chawal</h3>
+            <p class="menu-item-desc">Slow cooked lentils served with fragrant basmati rice</p>
+          </div>
+          <span class="menu-item-price">₹180</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Butter Chicken</h3>
+            <p class="menu-item-desc">Classic North Indian chicken curry in buttery tomato sauce</p>
+          </div>
+          <span class="menu-item-price">₹250</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Mutton Rogan Josh</h3>
+            <p class="menu-item-desc">Spicy lamb curry with Kashmiri flavors</p>
+          </div>
+          <span class="menu-item-price">₹280</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Malai Kofta</h3>
+            <p class="menu-item-desc">Vegetable balls in creamy cashew nut gravy</p>
+          </div>
+          <span class="menu-item-price">₹210</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Variety of Dosa -->
+    <div class="menu-category">
+      <h2 class="menu-category-title headline-2">Variety of Dosa</h2>
+      <div class="menu-items-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">South Indian Dosa</h3>
+            <p class="menu-item-desc">Crispy fermented rice crepe served with chutneys</p>
+          </div>
+          <span class="menu-item-price">₹100</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Masala Dosa</h3>
+            <p class="menu-item-desc">Dosa stuffed with spicy potato filling</p>
+          </div>
+          <span class="menu-item-price">₹120</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Paneer Dosa</h3>
+            <p class="menu-item-desc">Dosa filled with spiced cottage cheese</p>
+          </div>
+          <span class="menu-item-price">₹140</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Cheese Dosa</h3>
+            <p class="menu-item-desc">Dosa topped with melted cheese</p>
+          </div>
+          <span class="menu-item-price">₹150</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Onion Rava Dosa</h3>
+            <p class="menu-item-desc">Crunchy semolina dosa with onions</p>
+          </div>
+          <span class="menu-item-price">₹130</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vegetables -->
+    <div class="menu-category">
+      <h2 class="menu-category-title headline-2">Vegetables</h2>
+      <div class="menu-items-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Green Sabzi</h3>
+            <p class="menu-item-desc">Signature mixed green vegetable curry</p>
+          </div>
+          <span class="menu-item-price">₹140</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Baingan Bharta</h3>
+            <p class="menu-item-desc">Smoked eggplant mashed with spices</p>
+          </div>
+          <span class="menu-item-price">₹130</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Aloo Gobi</h3>
+            <p class="menu-item-desc">Potatoes and cauliflower in turmeric and spices</p>
+          </div>
+          <span class="menu-item-price">₹120</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Bhindi Masala</h3>
+            <p class="menu-item-desc">Okra cooked with onions and spices</p>
+          </div>
+          <span class="menu-item-price">₹130</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-title">Palak Paneer</h3>
+            <p class="menu-item-desc">Cottage cheese in a creamy spinach sauce</p>
+          </div>
+          <span class="menu-item-price">₹160</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

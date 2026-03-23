@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harshal's Restaurant - Find a Table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="min-height: 100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background-image: url('images/hero-slider-2.jpg'); background-size: cover; background-position: center; position: relative;">
+
+  <!-- Dark overlay to ensure text is readable against background image -->
+  <div style="position: absolute; top:0; left:0; width:100%; height:100%; background-color: var(--black-alpha-80); z-index: -1;"></div>
+  
+  <a href="index.html" class="btn btn-secondary" style="position:absolute; top:40px; left:40px; z-index: 10;">
+    <span class="text text-1">Back</span><span class="text text-2" aria-hidden="true">Back</span>
+  </a>
+
+  <div class="reservation" style="width:100%; max-width: 600px; padding: 20px;">
+    <div class="form reservation-form bg-black-10" style="padding: 50px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); border: 1px solid var(--white-alpha-10);">
+      <h2 class="headline-1 text-center" style="margin-bottom: 20px;">Find A Table</h2>
+      <p class="form-text text-center" style="margin-bottom: 40px; color: var(--gold-crayola); font-size: var(--fontSize-body-3);">
+        Check our table availability below or call us at <a href="tel:+918200368499" class="link hover-underline" style="display:inline; color: var(--white);">+91 8200368499</a>
+      </p>
+
+      <form id="availabilityForm" class="form-left" style="width: 100%; display: flex; flex-direction: column; gap: 20px;">
+        <div class="input-wrapper">
+          <input type="number" id="partySize" name="partySize" min="1" placeholder="Number of Guests" required class="input-field" style="width: 100%; font-size: var(--fontSize-body-2);">
+        </div>
+        <button type="submit" class="btn btn-secondary" style="width: 100%; display: flex; justify-content: center; padding: 15px 45px;">
+          <span class="text text-1">Check Availability</span>
+          <span class="text text-2" aria-hidden="true">Check Availability</span>
+        </button>
+      </form>
+
+      <div id="tableAvailability" style="display: none; margin-top: 30px; text-align: center; border: 1px dashed var(--gold-crayola); padding: 20px; border-radius: 10px; background-color: var(--eerie-black-1);">
+        <h3 class="title-3" style="color: var(--gold-crayola); margin-bottom: 10px;">Availability Status</h3>
+        <p id="availabilityResult" class="body-2" style="color: var(--white);"></p>
+      </div>
+
+      <div style="margin-top: 40px; text-align: center; border-top: 1px solid var(--white-alpha-10); padding-top: 20px;">
+        <h3 class="title-4" style="color: var(--quick-silver); margin-bottom: 10px;">Dining Capacity</h3>
+        <p class="body-4" style="color: var(--quick-silver)">Harshal's Restaurant has a total dining capacity of 100 guests.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+      document.getElementById('availabilityForm').addEventListener('submit', function(event) {
+          event.preventDefault();
+          let partySize = parseInt(document.getElementById('partySize').value);
+          let availableTables = checkTableAvailability(partySize);
+          displayAvailability(availableTables);
+      });
+
+      function checkTableAvailability(partySize) {
+          let totalTables = 20;
+          let tablesNeeded = Math.ceil(partySize / 4);
+          return totalTables >= tablesNeeded;
+      }
+
+      function displayAvailability(available) {
+          let availabilityMessage = available ? 'Tables are available for your party!' : 'Sorry, no tables available for your party size.';
+          let resultEl = document.getElementById('availabilityResult');
+          resultEl.textContent = availabilityMessage;
+          resultEl.style.color = available ? "var(--gold-crayola)" : "var(--white)";
+          document.getElementById('tableAvailability').style.display = 'block';
+      }
+  </script>
+</body>
+</html>
